@@ -28,6 +28,8 @@ int	setup_heredoc(char **split, int *i, t_inputs *bexpand, t_cmd *inputs)
 	char	*tmp;
 
 	++(*i);
+	if (g_exit == 130)
+		g_exit += 1;
 	inputs->in.eof = verif_quote(ft_strdup(split[(*i)++]), bexpand);
 	tmp = heredoc(inputs->in.eof, bexpand);
 	if (!bexpand->cmds)

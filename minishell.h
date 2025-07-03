@@ -246,7 +246,7 @@ unsigned long long	ft_atoull(const char *nptr, int i, long long result,
 int					b_exit(t_cmd *cmd, t_inputs *inputs);
 int					verif_exit(t_cmd *cmd, t_inputs *inputs);
 char				**dupp_and_add(char **env, char *add, int pos);
-int					export(t_cmd *command, char ***envp, int i);
+int					export(t_cmd *command, char ***envp, int i, int tmp);
 int					err_or_plus_eq(int i, int tmp, t_cmd *command,
 						char ***envp);
 int					count_line(char **envp);

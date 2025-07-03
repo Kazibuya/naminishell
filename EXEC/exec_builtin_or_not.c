@@ -25,7 +25,7 @@ int	exec_builtin(t_cmd *command, char ***envp, t_inputs *inputs)
 	else if (ft_strcmp(command->arg[0], "export") && !command->arg[1])
 		return (export_nothing(*envp));
 	else if (ft_strcmp(command->arg[0], "export"))
-		return (export(command, envp, 0));
+		return (export(command, envp, 0, 0));
 	else if (ft_strcmp(command->arg[0], "unset"))
 		return (unset(command, envp));
 	else if (ft_strcmp(command->arg[0], "cd"))

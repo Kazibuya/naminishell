@@ -55,6 +55,17 @@ static int	sign_heredoc(int save, char *line, t_inputs *bexpand, char *eof)
 	return (0);
 }
 
+static char	*new_line(char *line, char **envp)
+{
+	if (g_exit == 131)
+		g_exit = 130;
+	line = expand(line, envp);
+	line = exitval(line);
+	if (g_exit == 130)
+		g_exit += 1;
+	return (line);
+}
+
 char	*heredoc(char *eof, t_inputs *bexpand)
 {
 	char	*line;
@@ -75,7 +86,7 @@ char	*heredoc(char *eof, t_inputs *bexpand)
 		if (sign_heredoc(save, line, bexpand, eof) == 1)
 			break ;
 		if (bexpand->bexpand != 1)
-			line = expand(line, bexpand->envp);
+			line = new_line(line, bexpand->envp);
 	}
 	close(save);
 	signal(SIGINT, sig_int);

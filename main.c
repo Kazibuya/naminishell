@@ -17,6 +17,7 @@ int		g_exit = 0;
 void	init_inputs(t_inputs *inputs)
 {
 	inputs->loop_status = 1;
+	inputs->cmds = NULL;
 }
 
 static int	is_all_spaces(char *terminal)
@@ -74,8 +75,6 @@ void	minishell_loop(char ***envp)
 	{
 		terminal = readline(MAGENTA"Naminishell$>"RESET);
 		status = gestion_loop(terminal, &inputs, envp);
-		if (!inputs.cmds)
-			continue ;
 		if (status == 1)
 			break ;
 		else if (status == 2)

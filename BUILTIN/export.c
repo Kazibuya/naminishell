@@ -39,7 +39,7 @@ static int	dup_tab(char ***new_env, int *i, int pos, char **env)
 	if ((*new_env) == 0)
 		return (0);
 	(*new_env)[*i] = 0;
-	while ((*i)-- > (pos +1))
+	while ((*i)-- > (pos + 1))
 		(*new_env)[*i] = env[*i];
 	free(env[*i]);
 	return (1);
@@ -68,10 +68,9 @@ char	**dupp_and_add(char **env, char *add, int pos)
 	return (new_env);
 }
 
-int	export(t_cmd *command, char ***envp, int i)
+int	export(t_cmd *command, char ***envp, int i, int tmp)
 {
 	int	pos;
-	int	tmp;
 
 	if (*envp == 0)
 		return (EXIT_FAILURE);
@@ -81,7 +80,8 @@ int	export(t_cmd *command, char ***envp, int i)
 		while ((command->arg[i][tmp] && command->arg[i][tmp] != '=')
 			|| command->arg[i][0] == '=')
 		{
-			if (!env_name(command->arg[i][tmp]))
+			if (env_name(command->arg[i][0]) == 2
+				|| !env_name(command->arg[i][tmp]))
 			{
 				if (err_or_plus_eq(i, tmp, command, envp))
 					return (EXIT_FAILURE);

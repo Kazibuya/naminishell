@@ -52,7 +52,7 @@ char	*ft_strndup(char *str, int len)
 int	env_name(char c)
 {
 	if (c >= '0' && c <= '9')
-		return (1);
+		return (2);
 	if (c == '_')
 		return (1);
 	if (c >= 'a' && c <= 'z')
