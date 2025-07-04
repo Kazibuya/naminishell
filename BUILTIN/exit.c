@@ -24,20 +24,20 @@ unsigned long long	ft_atoull(const char *nptr, int i, long long result,
 		i++;
 	}
 	if (!(nptr[i] >= '0' && nptr[i] <= '9'))
-		return (2);
+		return (-1);
 	while (nptr[i] >= '0' && nptr[i] <= '9')
 	{
 		if (neg == 1)
 		{
 			if (result > (LLONG_MAX - (nptr[i] - '0')) / 10)
-				return (2);
+				return (-1);
 		}
 		else if (-result < ((LLONG_MIN + (nptr[i] - '0'))) / 10)
-			return (2);
+			return (-1);
 		result = (nptr[i++] - '0') + (result * 10);
 	}
 	if (nptr[i] != '\0')
-		return (2);
+		return (-1);
 	return ((unsigned long long)result * neg);
 }
 
@@ -53,16 +53,18 @@ static int	verif_arg(t_cmd *cmd)
 	{
 		if (!ft_isdigit(cmd->arg[1][i]))
 		{
-			g_exit = 2;
-			return (2);
+			g_exit = -2;
+			return (-2);
 		}
 		i++;
 	}
+	if (ft_strcmp(cmd->arg[1], "2"))
+		return ((unsigned char)2);
 	value = ft_atoull(cmd->arg[1], 0, 0, 1);
 	if (value == 2)
 	{
-		g_exit = 2;
-		return (2);
+		g_exit = -2;
+		return (-2);
 	}
 	return ((unsigned char)value);
 }
@@ -83,18 +85,16 @@ int	b_exit(t_cmd *cmd, t_inputs *inputs)
 
 	(void)(*inputs);
 	if (count_args(cmd) >= 3)
-	{
-		g_exit = 1;
-		return (g_exit);
-	}
+		get_exit = -1;
 	else
 	{
 		get_exit = verif_arg(cmd);
-		if (get_exit == 2)
+		if (get_exit == -2)
 		{
 			ft_putstr_fd("exit : ", 2);
 			ft_putstr_fd(cmd->arg[1], 2);
 			ft_putstr_fd(" : numeric argument required\n", 2);
+			g_exit = 2;
 		}
 	}
 	g_exit = get_exit;
@@ -108,16 +108,16 @@ int	verif_exit(t_cmd *cmd, t_inputs *inputs)
 		if (ft_strcmp(cmd->arg[0], "exit") && cmd->arg[1])
 		{
 			b_exit(cmd, inputs);
-			if (g_exit == 1)
+			if (g_exit == -1)
 			{
-				ft_putstr_fd("exit : too many arguments\n", 2);
+				ft_putstr_fd("exit\nexit : too many arguments\n", 2);
+				g_exit = 1;
 				return (EXIT_FAILURE);
 			}
 			else
 			{
 				inputs->loop_status = 0;
-				ft_putstr_fd("exit\n", 2);
-				return (g_exit);
+				return (ft_putstr_fd("exit\n", 2), g_exit);
 			}
 		}
 		else if (ft_strcmp(cmd->arg[0], "exit") && !cmd->arg[1])
