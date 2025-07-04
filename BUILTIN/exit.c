@@ -24,20 +24,20 @@ unsigned long long	ft_atoull(const char *nptr, int i, long long result,
 		i++;
 	}
 	if (!(nptr[i] >= '0' && nptr[i] <= '9'))
-		return (-1);
+		return (2);
 	while (nptr[i] >= '0' && nptr[i] <= '9')
 	{
 		if (neg == 1)
 		{
 			if (result > (LLONG_MAX - (nptr[i] - '0')) / 10)
-				return (-1);
+				return (2);
 		}
 		else if (-result < ((LLONG_MIN + (nptr[i] - '0'))) / 10)
-			return (-1);
+			return (2);
 		result = (nptr[i++] - '0') + (result * 10);
 	}
 	if (nptr[i] != '\0')
-		return (-1);
+		return (2);
 	return ((unsigned long long)result * neg);
 }
 
@@ -95,6 +95,7 @@ int	b_exit(t_cmd *cmd, t_inputs *inputs)
 			ft_putstr_fd(cmd->arg[1], 2);
 			ft_putstr_fd(" : numeric argument required\n", 2);
 			g_exit = 2;
+			return (g_exit);
 		}
 	}
 	g_exit = get_exit;

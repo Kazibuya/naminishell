@@ -111,7 +111,9 @@ static int	export_eq_plus(char *str, char ***envp)
 
 int	err_or_plus_eq(int i, int tmp, t_cmd *command, char ***envp)
 {
-	if (command->arg[i][tmp] == '+' && command->arg[i][tmp + 1] == '=')
+	if (tmp == 0)
+		g_exit = 1;
+	else if (command->arg[i][tmp] == '+' && command->arg[i][tmp + 1] == '=')
 	{
 		if (export_eq_plus(command->arg[i], envp))
 			return (EXIT_FAILURE);

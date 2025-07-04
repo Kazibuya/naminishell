@@ -82,7 +82,7 @@ static char	*init_idx(int idx[5], char *line, char **envp)
 		free(line);
 		return (0);
 	}
-	res = ft_calloc(idx[4] + 1, 3);
+	res = ft_calloc(idx[4] + 1, 10);
 	if (!res)
 		return (0);
 	return (res);

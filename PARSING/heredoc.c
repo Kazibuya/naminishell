@@ -45,6 +45,7 @@ static int	sign_heredoc(int save, char *line, t_inputs *bexpand, char *eof)
 	{
 		dup2(save, 0);
 		free_inputs(bexpand);
+		bexpand->loop_status = 2;
 		return (1);
 	}
 	if (!line)

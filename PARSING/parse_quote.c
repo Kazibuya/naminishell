@@ -87,7 +87,7 @@ char	*verif_quote(char *str, t_inputs *in)
 		size = size - quote;
 	else
 		size = quote;
-	new_str = ft_calloc(size + 2, 3);
+	new_str = ft_calloc(size + 2, 10);
 	new_str = new_str_(new_str, in, str, i);
 	new_str[i[1]] = '\0';
 	free(str);

@@ -81,6 +81,8 @@ void	minishell_loop(char ***envp)
 			continue ;
 		else if (status == -1)
 			continue ;
+		else if (g_exit == 130 && inputs.loop_status == 2)
+			inputs.loop_status = 1;
 		else
 			g_exit = 2;
 	}
