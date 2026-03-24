@@ -33,6 +33,7 @@ int	exec_builtin(t_cmd *command, char ***envp, t_inputs *inputs)
 	else if (ft_strcmp(command->arg[0], "exit"))
 		return (verif_exit(command, inputs));
 	return (0);
+	
 }
 
 int	is_builtin(t_cmd *command)
